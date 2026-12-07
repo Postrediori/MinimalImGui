@@ -29,13 +29,8 @@ apt install \
     xorg-dev \
     libgl1-mesa-dev \
     libfreetype6-dev \
-    libxkbcommon-dev
-```
-
-Additional dependency for building under Wayland:
-
-```
-apt install libwayland-dev
+    libxkbcommon-dev \
+    libwayland-dev
 ```
 
 ### On RedHat-based, Fedora systems
@@ -50,13 +45,8 @@ dnf install \
     libXcursor-devel \
     libXi-devel \
     libxkbcommon-devel \
-    freetype-devel
-```
-
-Additional dependency for building under Wayland:
-
-```
-dnf install wayland-devel
+    freetype-devel \
+    wayland-devel
 ```
 
 ## Building
@@ -70,15 +60,14 @@ git clone --recursive https://github.com/Postrediori/MinimalImGui.git
 Prepare build with CMake and build executables
 
 ```
-mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make
-make install
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+cmake --install build
 ```
 
 ## Running
 
-Using `make install` will copy the executable to `bundle` directory:
+Using `cmake --installinstall` will copy the executable to `bundle` directory:
 
 ```
 cd bundle
